@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Driver Drowsiness Detector – real-time fatigue alerts</title>
+<meta name="description" content="Real-time driver drowsiness detection in your browser: eye closure, PERCLOS, yawning, head nodding and distraction alarms. Video never leaves your device.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <span class="logo" aria-hidden="true"></span>
+  <h1>AI DRIVER DROWSINESS DETECTOR</h1>
+  <span class="sub">real-time fatigue monitoring</span>
+  <span id="pill" class="pill">IDLE</span>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Live driver view">
+    <canvas id="view" width="1280" height="720" aria-label="Camera feed with drowsiness overlay"></canvas>
+    <video id="video" playsinline muted></video>
+    <div id="splash" class="splash">
+      <h2>DRIVER FATIGUE MONITOR</h2>
+      <p>Tracks eye closure (EAR &amp; PERCLOS), blink rate, yawning, head nodding and eyes-off-road. Sounds an alarm when you look drowsy. Everything runs locally in your browser; no video is uploaded.</p>
+      <div class="row">
+        <button id="startCam" class="primary">Start camera</button>
+        <label class="btn">Test with a video file<input id="file" type="file" accept="video/*"></label>
+      </div>
+      <div id="err" class="err-msg" role="alert"></div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="card">
+      <h3>Driver state</h3>
+      <div class="grid2">
+        <div class="stat"><b id="sScore">0</b><span>Drowsiness score</span></div>
+        <div class="stat"><b id="sLevel">–</b><span>Level</span></div>
+        <div class="stat"><b id="sPerclos">0%</b><span>PERCLOS (60 s)</span></div>
+        <div class="stat"><b id="sBlinks">0</b><span>Blinks / min</span></div>
+        <div class="stat"><b id="sYawns">0</b><span>Yawns</span></div>
+        <div class="stat"><b id="sEar">0.00</b><span>EAR</span></div>
+        <div class="stat"><b id="sTime">00:00</b><span>Drive time</span></div>
+        <div class="stat"><b id="sFps">0</b><span>FPS</span></div>
+      </div>
+      <canvas id="spark" class="spark" width="640" height="140" style="margin-top:10px" aria-label="Drowsiness score over the last 5 minutes"></canvas>
+      <p class="note">Score over the last 5 minutes.</p>
+    </div>
+
+    <div class="card">
+      <h3>Settings</h3>
+      <div class="ctl"><label for="sens">Sensitivity</label>
+        <select id="sens"><option value="1.3">Low</option><option value="1" selected>Medium</option><option value="0.75">High</option></select></div>
+      <div class="ctl"><label for="sound">Alarm sound</label><input id="sound" type="checkbox" checked></div>
+      <div class="btns">
+        <button id="recal">Recalibrate</button>
+        <button id="stop" disabled>Stop</button>
+      </div>
+      <p class="note">Sit as you normally drive with eyes open and look ahead while calibrating (about 3 s). Press <b>C</b> to recalibrate.</p>
+    </div>
+
+    <div class="card">
+      <h3>Event log</h3>
+      <div id="log" class="log" aria-live="polite"></div>
+      <div class="btns" style="margin-top:10px">
+        <button id="csv" disabled>Export CSV</button>
+        <button id="clear" disabled>Clear</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  Driver-assistance demo, not a certified safety system. If you feel drowsy, stop driving in a safe place and rest. Never interact with this page while driving.
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
